@@ -20,11 +20,20 @@ export function loadApiKey() {
 }
 
 export function loadProfile() {
-  const profile = localStorage.getItem(PROFILE_KEY);
-  return profile ? JSON.parse(profile) : null;
+  try {
+    const profile = localStorage.getItem(PROFILE_KEY);
+    return profile ? JSON.parse(profile) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+export function saveProfile(profile) {
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
 }
 
 export function clearSession() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(PROFILE_KEY);
+  localStorage.removeItem(API_KEY_STORAGE_KEY);
 }
