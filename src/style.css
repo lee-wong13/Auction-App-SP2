@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #ffffff;
+  --color-surface: #f5f7f6;
+  --color-line: #e3e7e5;
+  --color-control: #8a948f;
+  --color-ink: #121614;
+  --color-muted: #5b6560;
+  --color-green: #0b7a45;
+  --color-green-hover: #08613a;
+  --color-green-soft: #e5f3eb;
+  --color-green-text: #08613a;
+  --color-danger: #c23a2b;
+  --color-warning: #9a5300;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", sans-serif;
+}
