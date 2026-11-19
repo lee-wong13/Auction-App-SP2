@@ -17,3 +17,9 @@
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Manrope", "Inter", sans-serif;
 }
+
+@media (min-width: 640px) {
+  .site-footer {
+    display: none;
+  }
+}
