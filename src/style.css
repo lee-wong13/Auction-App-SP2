@@ -18,8 +18,276 @@
   --font-display: "Manrope", "Inter", sans-serif;
 }
 
-@media (min-width: 640px) {
-  .site-footer {
-    display: none;
+/* ---------- Header ---------- */
+
+.site-header {
+  @apply sticky top-0 z-40 h-16 bg-white/95 backdrop-blur border-b border-line;
+}
+
+.site-header-inner {
+  @apply mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-4 px-4;
+}
+
+.logo {
+  @apply font-display text-2xl font-bold text-ink;
+}
+
+.logo span {
+  @apply text-green;
+}
+
+.header-actions {
+  @apply flex items-center gap-3;
+}
+
+/* Credits pill */
+
+.credits {
+  @apply inline-flex items-center gap-1 px-3 py-1 border border-line rounded-full text-sm font-semibold text-green-text;
+}
+
+.credits b {
+  @apply text-green-text;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center gap-1 min-h-[44px] px-4 py-2 border border-transparent rounded-lg text-sm font-semibold;
+}
+
+.btn:focus-visible {
+  @apply outline-2 outline-green outline-offset-2;
+}
+
+.btn-primary {
+  @apply bg-green text-white;
+}
+
+.btn-primary:hover {
+  @apply bg-green-hover;
+}
+
+.btn-search {
+  @apply min-h-12 border-control bg-white text-ink cursor-pointer;
+}
+
+.btn-search:hover {
+  @apply bg-surface;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-ink;
+}
+
+.btn-ghost:hover {
+  @apply bg-surface;
+}
+
+/* Profile link with avatar */
+
+.user {
+  @apply flex items-center gap-2 font-semibold text-ink;
+}
+
+.avatar {
+  @apply grid size-8 shrink-0 place-items-center rounded-full bg-green-soft font-display text-sm font-bold text-green-text;
+}
+
+.account-menu {
+  @apply relative;
+}
+
+.account-menu-toggle {
+  @apply flex min-h-[44px] items-center gap-2 rounded-lg border-0 bg-transparent px-2 py-1 font-sans text-[15px]/5 font-semibold text-ink cursor-pointer;
+}
+.account-menu-toggle:hover,
+.account-menu-toggle:focus-visible {
+  @apply bg-surface;
+}
+.account-menu-toggle:focus-visible {
+  @apply outline-2 outline-green outline-offset-2;
+}
+
+.account-menu-chevron {
+  @apply size-[7px] mt-[-4px] mx-[2px] mb-0 border-r-[1.5px] border-b-[1.5px] border-current rotate-45;
+}
+
+.account-menu-panel {
+  @apply absolute top-[calc(100%_+_8px)] right-0 z-50 flex min-w-[180px] flex-col gap-0.5 p-1.5 border border-line rounded-xl bg-white shadow-[0_8px_24px_rgb(18_22_20_/_12%)];
+}
+.account-menu-panel[hidden] {
+  @apply hidden;
+}
+
+.account-menu-item {
+  @apply flex w-full min-h-10 items-center rounded-lg border-0 bg-transparent px-2.5 py-2 font-sans text-sm leading-5 font-medium text-ink text-left no-underline cursor-pointer;
+}
+.account-menu-item:hover,
+.account-menu-item:focus-visible {
+  @apply bg-surface;
+}
+.account-menu-item:focus-visible {
+  @apply outline-2 outline-green outline-offset-1;
+}
+
+/* ---------- Phones: keep only logo, credits and avatar ---------- */
+@media (max-width: 639px) {
+  .header-actions {
+    @apply gap-2;
+  }
+  .header-actions .btn-primary,
+  .header-actions .btn-ghost,
+  .user {
+    @apply hidden;
+  }
+  .user {
+    @apply p-1;
+  }
+}
+
+.hero {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-4 pb-7 border-b border-line;
+}
+.hero-copy {
+  @apply flex flex-[1_1_420px] flex-col gap-4;
+}
+.hero h1 {
+  @apply m-0;
+}
+.hero p {
+  @apply m-0;
+}
+.hero-search {
+  @apply flex-[1_1_380px];
+}
+.hero-search-label {
+  @apply block mb-2 text-sm;
+}
+.hero-search-row {
+  @apply flex gap-6;
+}
+.hero-search-row input {
+  @apply min-w-0 min-h-12 flex-1;
+}
+
+.search {
+  @apply mt-6 mb-4;
+}
+.search label {
+  @apply block mb-2 text-sm font-medium;
+}
+.search-row {
+  @apply flex gap-2;
+}
+.search-row input {
+  @apply flex-1 min-h-[44px] px-3 py-2 border border-control rounded-[var(--radius)] text-base;
+}
+
+.toolbar {
+  @apply flex flex-wrap justify-between items-center gap-3 mb-4;
+}
+.chips {
+  @apply flex flex-wrap gap-2;
+}
+.chip {
+  @apply px-3.5 py-1.5 border border-line rounded-full bg-white text-sm cursor-pointer;
+}
+.chip.active {
+  @apply border-green bg-green-soft text-green-hover;
+}
+.sort {
+  @apply flex items-center gap-2 text-sm text-muted;
+}
+.sort select {
+  @apply px-2 py-1.5 border border-control rounded-[var(--radius)];
+}
+
+.message {
+  @apply text-sm text-muted;
+}
+
+/* ---------- Listing cards ---------- */
+
+.card {
+  @apply flex flex-col overflow-hidden border border-line rounded-xl bg-white shadow-[0_8px_24px_rgb(18_22_20_/_12%)] transition-all duration-200;
+}
+
+.card:hover {
+  @apply shadow-[0_12px_32px_rgb(18_22_20_/_16%)] transform scale-105;
+}
+
+.card-image {
+  @apply relative aspect-[4/3] grid place-items-center overflow-hidden;
+}
+
+.card-image img {
+  @apply w-full h-full object-cover object-center transition-all duration-300;
+}
+
+.card:hover .card-image img {
+  @apply scale-105;
+}
+
+.card-placeholder {
+  @apply text-xs text-muted;
+}
+
+.badge {
+  @apply absolute top-2 right-2 px-2 py-1 bg-white rounded-lg text-xs font-medium leading-4;
+}
+
+.badge-soon {
+  @apply text-warning bg-white rounded-lg border border-warning;
+}
+
+.card-body {
+  @apply flex-1 flex flex-col gap-1 p-4;
+}
+
+.card-title {
+  @apply m-0 font-display text-[15px] font-bold leading-6 line-clamp-2;
+}
+
+.card-seller {
+  @apply m-0 text-sm leading-5 text-muted font-sans text-[13px];
+}
+
+.card-footer {
+  @apply flex justify-between items-end mt-auto pt-3 border-t border-line;
+}
+
+.card-right {
+  @apply text-right;
+}
+
+.label {
+  @apply block text-[11px] font-medium leading-4 tracking-[0.06em] uppercase text-muted;
+}
+
+.price {
+  @apply text-[20px] font-sans font-bold leading-6 tabular-nums;
+}
+
+.time {
+  @apply text-sm font-medium leading-5 tabular-nums;
+}
+
+.time-soon {
+  @apply text-warning;
+}
+
+.time-ended {
+  @apply text-muted;
+}
+
+/* Turn off card animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-image img {
+    @apply transition-none;
+  }
+  .card:hover,
+  .card:hover .card-image img {
+    @apply transform-none;
   }
 }
