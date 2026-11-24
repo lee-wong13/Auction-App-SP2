@@ -1,4 +1,4 @@
-import { API_PROFILES } from "./constants.js";
+import { API_AUCTION } from "./constants.js";
 import { loadToken, loadApiKey } from "../utils/storages.js";
 
 export async function getProfile(username) {
@@ -14,7 +14,7 @@ export async function getProfile(username) {
   }
 
   const response = await fetch(
-    `${API_PROFILES}/${encodeURIComponent(username)}`,
+    `${API_AUCTION.profiles}/${encodeURIComponent(username)}`,
     {
       method: "GET",
       headers: {
