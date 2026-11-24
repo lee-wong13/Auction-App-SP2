@@ -1,7 +1,9 @@
 import "../../style.css";
 import { footerHtml } from "../../ui/footer.js";
 
-import { loginUser } from "../../api/auth.js";
+import { loginUser, createApiKey } from "../../api/auth.js";
+import { getProfile } from "../../api/clients.js";
+import { loadApiKey, saveProfile } from "../../utils/storages.js";
 
 document.querySelector("#app").innerHTML = `
   <header class="border-b border-line">
@@ -75,7 +77,14 @@ form.addEventListener("submit", async (event) => {
   button.textContent = "Logging in…";
 
   try {
-    await loginUser({ email, password });
+    const user = await loginUser({ email, password });
+
+    if (!loadApiKey()) {
+      await createApiKey();
+    }
+
+    const profile = await getProfile(user.name);
+    saveProfile(profile);
     window.location.assign("../../");
   } catch (error) {
     showError(

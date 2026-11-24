@@ -2,7 +2,8 @@ import "../style.css";
 // build header component for the UI
 const ROOT = import.meta.env.BASE_URL;
 
-import { loadProfile, clearSession } from "../utils/storages.js";
+import { loadProfile, saveProfile, clearSession } from "../utils/storages.js";
+import { getProfile } from "../api/clients.js";
 
 export function renderHeader() {
   const profile = loadProfile();
@@ -22,6 +23,15 @@ export function renderHeader() {
     const credits = document.createElement("span");
     credits.className = "credits";
     credits.textContent = `${profile.credits ?? 0} cr`;
+
+    getProfile(profile.name)
+      .then((updated) => {
+        saveProfile(updated);
+        credits.textContent = `${updated.credits ?? 0} cr`;
+      })
+      .catch(() => {
+        // If this fails we just keep showing the stored amount
+      });
 
     const newListing = document.createElement("a");
     newListing.className = "btn btn-primary";

@@ -14,7 +14,7 @@ export async function getProfile(username) {
   }
 
   const response = await fetch(
-    `${API_AUCTION.profiles}/${encodeURIComponent(username)}`,
+    `${API_AUCTION.profiles}/${encodeURIComponent(username)}?_listings=true&_wins=true`,
     {
       method: "GET",
       headers: {
