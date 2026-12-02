@@ -198,7 +198,7 @@ function renderListing(listing, successMessage = "") {
   function buildSellerLink(sellerName) {
     const link = document.createElement("a");
     link.className = "listing-seller";
-    link.href = `${ROOT}profile/?name=${encodeURIComponent(sellerName)}`;
+    link.href = `${ROOT}pages/profile/?name=${encodeURIComponent(sellerName)}`;
 
     const avatar = document.createElement("span");
     avatar.className = "avatar";
@@ -480,7 +480,7 @@ function renderListing(listing, successMessage = "") {
       try {
         await deleteListing(listing.id);
         const profile = loadProfile();
-        window.location.href = `${ROOT}profile/?name=${encodeURIComponent(profile.name)}`;
+        window.location.href = `${ROOT}pages/profile/?name=${encodeURIComponent(profile.name)}`;
       } catch (error) {
         errorText.textContent =
           error instanceof Error ? error.message : "Failed to delete listing.";

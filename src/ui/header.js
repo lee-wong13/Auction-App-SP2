@@ -68,7 +68,7 @@ export function renderHeader() {
 
     const profileLink = document.createElement("a");
     profileLink.className = "account-menu-item";
-    profileLink.href = `${ROOT}profile/?name=${encodeURIComponent(profile.name)}`;
+    profileLink.href = `${ROOT}pages/profile/?name=${encodeURIComponent(profile.name)}`;
     profileLink.textContent = "View profile";
 
     const logout = document.createElement("button");
