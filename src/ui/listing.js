@@ -229,7 +229,6 @@ function renderListing(listing, successMessage = "") {
     const stats = document.createElement("div");
     stats.className = "bid-stats";
 
-    // Left side: the price
     const left = document.createElement("div");
 
     const priceLabel = document.createElement("span");
