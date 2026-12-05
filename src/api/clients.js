@@ -100,3 +100,39 @@ export async function getProfileBids(name) {
 
   return json.data;
 }
+
+export async function updateProfile(name, data) {
+  const token = loadToken();
+  if (!token) {
+    throw new Error("You must be logged in to update the profile.");
+  }
+
+  const apiKey = loadApiKey();
+  if (!apiKey) {
+    throw new Error("API key is required to update the profile.");
+  }
+
+  const response = await fetch(
+    `${API_AUCTION.profiles}/${encodeURIComponent(name)}`,
+    {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "X-Noroff-API-Key": apiKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    },
+  );
+
+  const json = await response.json();
+
+  if (!response.ok) {
+    const message = json.errors?.[0]?.message;
+    throw new Error(
+      `Failed to update profile: ${message ?? response.statusText}`,
+    );
+  }
+
+  return json.data;
+}
