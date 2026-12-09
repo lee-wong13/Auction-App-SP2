@@ -1,10 +1,7 @@
-cript
-Vite.config
- · JS
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "path";
- 
+
 export default defineConfig(({ command }) => ({
   base: command === "build" ? "/Auction-App-SP2/" : "/",
   appType: "mpa",
