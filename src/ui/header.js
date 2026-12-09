@@ -112,8 +112,8 @@ export function renderHeader() {
     nav.appendChild(accountMenu);
   } else {
     nav.innerHTML = `
-      <a href="${ROOT}auth/login/index.html" class="btn btn-primary">Login</a>
-      <a href="${ROOT}auth/signup/index.html" class="btn btn-ghost">Sign up</a>
+      <a href="${ROOT}pages/auth/login.html" class="btn btn-primary">Login</a>
+      <a href="${ROOT}pages/auth/signup.html" class="btn btn-ghost">Sign up</a>
     `;
   }
 
