@@ -60,7 +60,7 @@
 }
 
 .btn-primary {
-  @apply bg-green text-white;
+  @apply bg-green text-white cursor-pointer;
 }
 
 .btn-primary:hover {
@@ -81,6 +81,35 @@
 
 .btn-ghost:hover {
   @apply bg-surface;
+}
+
+.btn-danger {
+  @apply bg-white text-danger border-danger;
+}
+
+.btn-danger:hover {
+  @apply bg-[#fdf6f5];
+}
+
+/* Extra buttons */
+.btn-block {
+  @apply w-full;
+}
+
+.btn-secondary {
+  @apply bg-white text-ink border-control;
+}
+
+.btn-secondary:hover {
+  @apply bg-surface;
+}
+
+.btn-danger-solid {
+  @apply bg-danger text-white;
+}
+
+.btn:disabled {
+  @apply opacity-50 cursor-not-allowed;
 }
 
 /* Profile link with avatar */
@@ -224,9 +253,9 @@
   @apply w-full h-full object-cover object-center transition-all duration-300;
 }
 
-.card:hover .card-image img {
+/*.card:hover .card-image img {
   @apply scale-105;
-}
+}*/
 
 .card-placeholder {
   @apply text-xs text-muted;
@@ -289,5 +318,472 @@
   .card:hover,
   .card:hover .card-image img {
     @apply transform-none;
+  }
+}
+
+/* ---------- Listing page ---------- */
+
+.container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.backlink {
+  @apply inline-block text-sm text-muted mb-4 mt-4;
+}
+
+.backlink:hover {
+  @apply text-green;
+}
+
+.listing-layout {
+  @apply flex flex-wrap gap-4 items-start;
+}
+
+.listing-main {
+  @apply flex-[7_1_480px] min-w-0 flex flex-col;
+}
+
+.listing-side {
+  @apply flex-[5_1_340px] min-w-0 flex flex-col;
+}
+
+.listing-image {
+  @apply aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface;
+}
+
+.listing-image img {
+  @apply w-full h-full object-cover object-center;
+}
+
+.placeholder {
+  @apply aspect-[4/3] grid place-items-center rounded-xl border border-line bg-surface text-sm text-muted;
+}
+
+.listing-description h2,
+.bid-history h2 {
+  @apply mt-4 mb-4 font-display text-[22px] font-semibold leading-6 line-clamp-4;
+}
+
+.listing-description p {
+  @apply mb-4 text-[16px] leading-7 text-black line-clamp-6 max-w-[640px];
+}
+
+.listing-title {
+  @apply mt-4 mb-4 font-display text-[32px] font-bold leading-6 line-clamp-2;
+}
+
+.tags {
+  @apply flex flex-wrap gap-2 mb-4;
+}
+
+.tag {
+  @apply rounded-[6px] px-2 py-1 bg-green-soft text-green font-[12px] font-medium;
+}
+
+a.tag:hover {
+  @apply bg-green text-white;
+}
+
+.tag-mine {
+  @apply bg-ink text-white font-light;
+}
+
+.listing-seller {
+  @apply inline-flex items-center gap-[10px] text-ink mb-4;
+}
+
+.bid-box {
+  @apply flex flex-col gap-[18px] p-5 rounded-xl bg-surface;
+}
+
+.bid-stats {
+  @apply flex justify-between gap-4;
+}
+
+.bid-stats > div {
+  @apply flex flex-col gap-0.5;
+}
+
+.bid-stats-right {
+  @apply text-right items-end;
+}
+
+.bid-amount {
+  @apply text-[32px] leading-[38px] font-semibold tabular-nums;
+}
+
+.bid-amount small {
+  @apply text-base font-medium text-muted;
+}
+
+.bid-time {
+  @apply text-2xl leading-[38px] font-semibold tabular-nums;
+}
+
+.bid-action {
+  @apply pt-[18px] border-t border-line flex flex-col gap-2.5;
+}
+
+.bid-action p {
+  @apply m-0;
+}
+
+.btn-block {
+  @apply mt-4;
+}
+
+.bid-form {
+  @apply flex flex-col gap-2;
+}
+
+.bid-form label {
+  @apply text-sm font-medium;
+}
+
+.bid-row {
+  @apply flex gap-2.5;
+}
+
+.bid-row input {
+  @apply flex-1 min-w-0 min-h-12 px-3 py-2 border border-control rounded-lg bg-white font-sans text-base tabular-nums;
+}
+
+.bid-row input:focus {
+  @apply border-green outline-2 outline-green outline-offset-1;
+}
+
+.bid-row .btn {
+  @apply min-h-12 px-6;
+}
+
+.bid-history ol {
+  @apply m-0 p-0 list-none border border-line rounded-xl overflow-hidden;
+}
+
+.bid-history li {
+  @apply flex justify-between items-center gap-3 px-4 py-3;
+}
+
+.bid-history li + li {
+  @apply border-t border-line;
+}
+
+.bid-history li.is-leading {
+  @apply bg-green-soft;
+}
+
+.muted {
+  @apply text-muted text-sm font-sans;
+}
+
+.owner-note {
+  @apply text-sm text-muted mb-4;
+}
+
+.owner-actions {
+  @apply flex gap-4 mt-4 w-full;
+}
+
+.owner-actions .btn {
+  @apply min-h-10 w-full px-2;
+}
+
+/* Messages shown in the bid box */
+.alert {
+  @apply m-0 text-sm font-medium;
+}
+
+.alert-success {
+  @apply text-warning;
+}
+
+.alert-error {
+  @apply text-danger;
+}
+
+/* Delete dialog */
+.dialog {
+  @apply m-auto w-[min(480px,calc(100%_-_32px))] p-7 border-none rounded-2xl shadow-[0_24px_60px_rgba(18,22,20,0.3)];
+}
+
+.dialog::backdrop {
+  @apply bg-ink/55;
+}
+
+.dialog h2 {
+  @apply m-0 mb-2 font-display text-2xl;
+}
+
+.dialog p {
+  @apply m-0 mb-2 leading-6;
+}
+
+.danger-text {
+  @apply text-danger text-sm font-medium;
+}
+
+.dialog-actions {
+  @apply flex justify-end gap-2.5 mt-4;
+}
+
+/* Error page */
+.page-error {
+  @apply max-w-[480px] mx-auto my-12 p-8 border border-line rounded-xl text-center;
+}
+
+.page-error h1 {
+  @apply m-0 mb-2 font-display;
+}
+
+.page-error p {
+  @apply m-0 mb-5 text-muted;
+}
+
+/* Phones: delete dialog sits at the bottom like a sheet */
+@media (max-width: 639px) {
+  .dialog {
+    @apply mt-auto mx-0 mb-0 w-full max-w-full rounded-t-[20px] rounded-b-none;
+  }
+  .dialog-actions {
+    @apply flex-col-reverse;
+  }
+  .dialog-actions .btn {
+    @apply w-full;
+  }
+}
+
+/* ---------- Create Listing Page ---------- */
+
+.page-head {
+  @apply flex flex-col gap-1 mb-7;
+}
+
+.page-title {
+  @apply m-0 font-display text-[clamp(26px,3.5vw,34px)] font-bold tracking-[-0.02em];
+}
+
+.create-layout {
+  @apply flex flex-wrap gap-y-8 gap-x-14 items-start;
+}
+
+.listing-form {
+  @apply flex-[3_1_480px] min-w-0 flex flex-col gap-6;
+}
+
+.preview {
+  @apply flex-[2_1_280px] min-w-0 max-w-[360px] flex flex-col gap-3 sticky top-22;
+}
+
+/* Fields */
+.field {
+  @apply flex flex-col gap-2 m-0 p-0 border-none min-w-0;
+}
+
+.field label,
+.field legend {
+  @apply p-0 text-sm font-medium;
+}
+
+.field input,
+.field textarea {
+  @apply w-full min-h-11 px-3 py-2 border border-control rounded-lg bg-white font-sans text-base leading-6 text-ink;
+}
+
+.field textarea {
+  @apply resize-y;
+}
+
+.field input:focus,
+.field textarea:focus {
+  @apply border-green outline-2 outline-green outline-offset-1;
+}
+
+.field-narrow {
+  @apply max-w-[360px];
+}
+
+.help {
+  @apply m-0 text-[13px] leading-[18px] text-muted;
+}
+
+/* Tag suggestions */
+.suggestions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.form-actions {
+  @apply flex justify-end gap-2.5 mt-2 pt-5 border-t border-line;
+}
+
+.chip-small {
+  @apply min-h-8 px-3 py-1 text-[13px];
+}
+
+.locked-field {
+  @apply relative;
+}
+
+.locked-field input:disabled {
+  @apply bg-surface border-line text-muted pr-[40px];
+}
+
+.danger-zone {
+  @apply flex-[2_1_280px] min-w-0 max-w-[360px] flex flex-col gap-2.5 p-5 border border-danger rounded-xl bg-[#fdf6f5];
+}
+
+.danger-zone h2 {
+  @apply m-0 text-base font-semibold;
+}
+
+.danger-zone .btn-danger {
+  @apply self-end cursor-pointer;
+}
+
+.danger-zone .btn-danger:hover {
+  @apply bg-danger/90 text-white;
+}
+
+.locked-field svg {
+  @apply absolute right-3 top-1/2 -translate-y-1/2 text-muted;
+}
+
+/* ---------- Profile Page ---------- */
+
+.profile-banner {
+  @apply relative h-[200px] rounded-2xl bg-green-soft overflow-hidden mt-5;
+}
+
+.profile-banner img {
+  @apply w-full h-full object-cover;
+}
+
+.profile-head {
+  @apply relative z-1 flex flex-col items-start gap-5 mt-5 pt-0 px-6 pb-7;
+}
+
+.profile-who {
+  @apply flex items-end gap-5 min-w-0;
+}
+
+.profile-avatar {
+  @apply flex-none size-28 rounded-full border-4 border-white bg-green text-white grid place-items-center overflow-hidden font-display text-[44px] font-bold;
+}
+
+.profile-avatar img {
+  @apply w-full h-full object-cover;
+}
+
+.profile-text {
+  @apply min-w-0 pb-1.5;
+}
+
+.profile-name {
+  @apply m-0 font-display text-[32px] leading-[38px] font-bold wrap-anywhere;
+}
+
+.profile-bio {
+  @apply mt-1 mb-0 mx-0 max-w-[520px] text-muted;
+}
+
+.profile-side {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.profile-stats {
+  @apply flex gap-2.5;
+}
+
+.stat {
+  @apply flex flex-col min-w-24 px-4 py-2.5 border border-line rounded-xl;
+}
+
+.stat-value {
+  @apply text-[22px] leading-7 font-semibold tabular-nums;
+}
+
+.stat-credits {
+  @apply text-green-text;
+}
+
+.profile-buttons {
+  @apply flex gap-2;
+}
+
+.profile-buttons .btn-secondary {
+  @apply bg-green border border-line text-white cursor-pointer min-w-24 h-10;
+}
+
+.profile-buttons .btn-secondary:hover {
+  @apply bg-green/90;
+}
+
+/* Tabs */
+.tabs {
+  @apply flex gap-1 mb-6 border-b border-line overflow-x-auto;
+}
+
+.tab {
+  @apply px-4 py-3 -mb-px border-0 border-b-2 border-transparent bg-transparent font-sans text-[15px] font-medium text-muted cursor-pointer whitespace-nowrap;
+}
+
+.tab:hover {
+  @apply text-ink;
+}
+
+.tab[aria-selected="true"] {
+  @apply border-green text-green-text font-semibold;
+}
+
+.empty-box {
+  @apply m-0 px-4 py-10 rounded-xl bg-surface text-center text-muted;
+}
+
+/* Bids list */
+.bid-list {
+  @apply m-0 p-0 list-none border border-line rounded-xl overflow-hidden;
+}
+
+.bid-list li {
+  @apply flex justify-between items-center gap-4 px-4 py-3.5;
+}
+
+.bid-list li + li {
+  @apply border-t border-line;
+}
+
+.bid-list-info {
+  @apply flex flex-col gap-0.5 min-w-0;
+}
+
+.bid-list-info a {
+  @apply text-ink font-semibold no-underline;
+}
+
+.bid-list-info a:hover {
+  @apply text-green-text underline;
+}
+
+@media (max-width: 639px) {
+  .profile-banner {
+    @apply h-[120px] rounded-none -mx-4;
+  }
+  .profile-head {
+    @apply -mt-10 px-0 pb-6;
+  }
+  .profile-who {
+    @apply flex-col items-start gap-3;
+  }
+  .profile-avatar {
+    @apply size-20 text-[32px];
+  }
+  .profile-name {
+    @apply text-[26px] leading-8;
+  }
+  .profile-side,
+  .profile-stats {
+    @apply w-full;
+  }
+  .stat {
+    @apply flex-1 min-w-0;
   }
 }
