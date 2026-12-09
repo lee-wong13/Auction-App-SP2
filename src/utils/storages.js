@@ -21,8 +21,8 @@ export function loadApiKey() {
 
 export function loadProfile() {
   try {
-    const profile = localStorage.getItem(PROFILE_KEY);
-    return profile ? JSON.parse(profile) : null;
+    const profile = JSON.parse(localStorage.getItem(PROFILE_KEY));
+    return profile && profile.name ? profile : null;
   } catch (error) {
     return null;
   }
