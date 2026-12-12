@@ -34,23 +34,6 @@ Everyone can:
 - Noroff Auction API V2
 - GitHub Actions and GitHub Pages for deployment
 
-## Project Structure
-
-├── index.html # Home page
-├── pages/
-│ ├── auth/ # Login and sign-up pages
-│ ├── listing/ # Single listing, plus create/ and edit/
-│ └── profile/ # Profile, plus edit/
-├── src/
-│ ├── api/ # Fetch functions for auth, listings and profiles
-│ ├── components/ # Reusable parts, like the listing card
-│ ├── ui/ # Code for each page, header and footer
-│ ├── utils/ # Storage and formatting helpers
-│ ├── main.js # Home page script
-│ └── style.css # Tailwind theme and shared styles
-├── public/ # Favicon and icons
-└── vite.config.js # Vite setup, with every page listed for the build
-
 ## Planning and Design
 
 - Kanban Board: https://github.com/users/lee-wong13/projects/8
